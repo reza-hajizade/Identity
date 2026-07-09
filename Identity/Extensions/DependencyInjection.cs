@@ -23,6 +23,9 @@ public static class DependencyInjection
                 configuration.GetConnectionString("IdentityDb"));
         });
 
+        services.AddHealthChecks()
+            .AddDbContextCheck<IdentityAppDbContext>("identity-database");
+
         services
             .AddIdentity<ApplicationUser, ApplicationRole>(options =>
             {

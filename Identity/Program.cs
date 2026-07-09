@@ -22,6 +22,8 @@ builder.Services.AddAuthorization();
 
 builder.Services.AddEndpointsApiExplorer();
 
+builder.Services.AddHealthChecks();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -35,5 +37,7 @@ app.UseAuthorization();
 app.MapControllers();
 
 await app.SeedDatabaseAsync();
+
+app.MapHealthChecks("/health");
 
 app.Run();
